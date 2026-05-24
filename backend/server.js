@@ -87,13 +87,13 @@ export function createApp(db) {
   return app;
 }
 
-export function start({ port = 8000, dbPath = defaultDbPath } = {}) {
+export function start({ port = 8000, host = "127.0.0.1", dbPath = defaultDbPath } = {}) {
   mkdirSync(dirname(dbPath), { recursive: true });
   const db = openDatabase(dbPath);
   migrate(db);
   const app = createApp(db);
-  app.listen(port, () => {
-    console.log(`API listening on http://127.0.0.1:${port}`);
+  app.listen(port, host, () => {
+    console.log(`API listening on http://${host}:${port}`);
   });
 }
 
