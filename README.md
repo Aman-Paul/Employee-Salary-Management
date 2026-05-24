@@ -6,7 +6,7 @@ A minimal salary management system for HR teams managing a 10,000 person organiz
 
 - Backend: Node.js + Express with SQLite
 - UI: React + Vite + TypeScript
-- Tests: Python `unittest` for backend core behavior, Vitest for frontend calculations
+- Tests: Node `node:test` for backend core behavior, Vitest for frontend calculations
 
 ## Quick Start
 
@@ -28,6 +28,24 @@ npm run seed
 npm run api
 npm run ui
 ```
+
+## Assessment Artifacts
+
+- [Architecture notes](docs/ARCHITECTURE.md)
+- [AI usage notes](docs/AI_USAGE.md)
+- [Performance notes](docs/PERFORMANCE.md)
+
+## Deployment Notes
+
+For a public deployment, host the Node API and static Vite build together or separately:
+
+```bash
+npm run build
+npm run seed
+PORT=8000 npm run api
+```
+
+Set `VITE_API_BASE_URL` during UI build if the API is hosted on a different origin.
 
 ## Product Scope
 
