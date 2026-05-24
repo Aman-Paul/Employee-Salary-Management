@@ -1,6 +1,7 @@
 import express from "express";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defaultDbPath, migrate, openDatabase } from "./db.js";
 import { EmployeeRepository, ValidationError } from "./employeeRepository.js";
 
@@ -96,7 +97,6 @@ export function start({ port = 8000, dbPath = defaultDbPath } = {}) {
   });
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   start({ port: Number(process.env.PORT) || 8000 });
 }
-
